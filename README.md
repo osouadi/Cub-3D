@@ -1,137 +1,82 @@
-*This project has been created as part of the 42 curriculum by osouadi, ebabkran
-
 # cub3D
 
-## Description
+A first-person maze written in C. It uses raycasting to turn a 2D map into a textured 3D view, in the style of Wolfenstein 3D.
 
-cub3D is a first-person maze exploration project written in C using MiniLibX.
-Inspired by Wolfenstein 3D, it uses raycasting to create a real-time 3D-like
-view of a two-dimensional map.
+Built by a team of two for the 42 curriculum at 1337 Khouribga.
 
-The goal is to explore computer graphics, mathematical algorithms, event
-handling, map parsing and memory management through the development of a
-simple rendering engine.
+I also made a [browser version](https://osouadi.vercel.app/#projects) that you can play without installing anything.
+
+![cub3D showing textured walls, a door and the minimap](docs/screenshot.png)
 
 ## Features
 
-The mandatory project includes:
+- Textured walls, with a different texture for each direction
+- Doors that open and close
+- Minimap with zoom, and a full-screen map
+- Keyboard movement, sprinting and mouse look
+- Wall collisions and an animated sprite
+- Validation of `.cub` map files, with error messages
 
-- First-person rendering using raycasting.
-- Different wall textures for the north, south, east and west directions.
-- Configurable floor and ceiling colors.
-- Player movement and camera rotation using the keyboard.
-- Parsing and validation of `.cub` scene files.
-- Error reporting for invalid scene configurations.
-- Clean exit using the Escape key or the window close button.
+## Tech stack
 
-## Instructions
+C, MiniLibX, Make
 
-### Prerequisites
+## Install and run
 
-- A C compiler (`cc`).
-- Make.
-- MiniLibX and the system libraries required by your MiniLibX version.
-- The C math library (`libm`).
-
-### Compilation
-
-From the root of the repository, run:
+**The Makefile and key codes are for macOS.** You need a C compiler, Make, and MiniLibX for macOS (OpenGL version) installed where the compiler can find `mlx.h` and `libmlx`.
 
 ```bash
+git clone https://github.com/osouadi/Cub-3D.git
+cd Cub-3D
 make
+./cub3D maps/m1.cub
 ```
 
-### Execution
+`maps/` contains two other maps, `m2.cub` and `m3.cub`.
 
-Run the executable with a valid `.cub` scene file:
-
-```bash
-./cub3D path/to/map.cub
-```
-
-Replace `path/to/map.cub` with the path to an existing map in the repository.
-
-### Controls
+## Controls
 
 | Key | Action |
 | --- | --- |
-| W | Move forward |
-| S | Move backward |
-| A | Move left |
-| D | Move right |
-| Left arrow | Rotate left |
-| Right arrow | Rotate right |
-| ESC | Exit the program |
+| `W` `A` `S` `D` | Move |
+| Left / right arrows, mouse | Look around |
+| `Shift` | Sprint |
+| `O` | Open or close a door |
+| `Space` | Play the sprite animation |
+| Up / down arrows | Zoom the minimap |
+| `M` | Show or hide the full map |
+| `Esc` | Quit |
 
-### Makefile commands
-
-| Command | Description |
-| --- | --- |
-| `make` or `make all` | Compile the project |
-| `make clean` | Remove object files |
-| `make fclean` | Remove object files and the executable |
-| `make re` | Rebuild the project |
-
-## Map Format
-
-The `.cub` file defines the wall textures, floor and ceiling colors, and maze layout.
-
-Example:
+## Map format
 
 ```text
-NO ./textures/north.xpm
-SO ./textures/south.xpm
-WE ./textures/west.xpm
-EA ./textures/east.xpm
+NO ./textures/wall_side-1.xpm
+SO ./textures/wall_side-2.xpm
+WE ./textures/wall_side-3.xpm
+EA ./textures/wall_side-4.xpm
+F 51,51,51
+C 173,216,230
 
-F 100,100,100
-C 135,206,235
-
-111111
-100001
-10N001
-100001
-111111
+1111111
+1000001
+10N0D01
+1000101
+1111111
 ```
 
-The texture paths above are examples and must point to existing texture files.
+`NO`, `SO`, `WE` and `EA` are wall textures. `F` and `C` are the floor and ceiling colors. In the map, `1` is a wall, `0` is open space, `D` is a door, and `N`, `S`, `E` or `W` is the player's start and direction. The map comes last and must be closed by walls.
 
-| Identifier | Meaning |
-| --- | --- |
-| `NO`, `SO`, `WE`, `EA` | Direction-specific wall texture paths |
-| `F`, `C` | Floor and ceiling RGB colors (0–255 per channel) |
-| `0` | Empty space |
-| `1` | Wall |
-| `N`, `S`, `E`, `W` | Player starting position and orientation |
+## Team
 
-The map must appear last in the file and be surrounded by walls. Spaces in
-the map layout must be handled correctly. Invalid configurations must produce
-an explicit error message.
+- [osouadi](https://github.com/osouadi) (me): raycasting, wall rendering, movement, mouse look and doors
+- ebabkran: map parsing and validation, minimap and helper functions
 
-## How Raycasting Works
+## What I learned
 
-Raycasting creates a 3D-like perspective from a 2D map by projecting rays
-from the player's position across the field of view.
-
-1. A ray is cast for each vertical screen column.
-2. The intersection between the ray and a wall is calculated.
-3. The wall distance determines the height of the projected wall slice.
-4. The appropriate wall texture is sampled and rendered.
-
-Nearby walls appear larger, while distant walls appear smaller, creating
-the illusion of depth.
-
-## Technologies
-
-- C
-- MiniLibX
-- Makefile
-- Raycasting
-- Computer graphics
-- Mathematical algorithms
+- How to find where a ray meets a wall, and turn that distance into a wall height
+- How to map a texture onto each column of the screen
+- How to keep keyboard and mouse input in step with a render loop
 
 ## Resources
 
-- [Lode's Computer Graphics Tutorial – Raycasting](https://lodev.org/cgtutor/raycasting.html)
-
-- cub3D project subject.
+- [Lode's raycasting tutorial](https://lodev.org/cgtutor/raycasting.html)
